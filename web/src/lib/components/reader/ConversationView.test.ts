@@ -153,6 +153,16 @@ describe('ConversationView', () => {
     expect(onOpenPerson).toHaveBeenNthCalledWith(2, 33);
   });
 
+  it('passes linked message IDs from the window to the card', async () => {
+    const fetchFn = vi.fn<typeof fetch>(async () => Response.json({
+      id: 7, anchor_id: 1, messages: [{ ...message(1), linked_message_ids: [8] }],
+      has_before: false, has_after: false, total: 1
+    }));
+    render(ConversationView, { client: createAPIClient(fetchFn), conversationId: 7, anchorId: 1, titleAnchorId: 1 });
+    const link = await screen.findByRole('link', { name: 'Linked message 8' });
+    expect(link.getAttribute('href')).toBe('/messages/8');
+  });
+
   it('sends optional start/end bounds when scoping to a chat burst day', async () => {
     const requests: Request[] = [];
     const fetchFn = vi.fn<typeof fetch>(async (input) => {

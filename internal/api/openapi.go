@@ -499,7 +499,8 @@ import (
 // 5.104.0 adds conversation presentation and counterpart labels to explore.
 // 5.105.0 admits person create --github through the generic CLI runner.
 // 5.106.0 validates local Kata discovery when enabling it without an address.
-const APISchemaVersion = "5.106.0"
+// 5.107.0 adds imported transactional records and related message links.
+const APISchemaVersion = "5.107.0"
 
 // OpenAPIDocument builds the API schema from the same Huma route registration
 // used by the daemon. It binds no socket and needs no database.
@@ -1264,6 +1265,9 @@ func applyClientCodegenExtensions(doc *huma.OpenAPI) {
 	}
 	if sender := schemas["MessageImportSender"]; sender != nil {
 		sender.AnyOf = nil
+	}
+	if ref := schemas["MessageImportReference"]; ref != nil {
+		ref.AllOf = nil
 	}
 	if totals := schemas["DurationTotals"]; totals != nil {
 		if average := totals.Properties["average_known_seconds"]; average != nil {

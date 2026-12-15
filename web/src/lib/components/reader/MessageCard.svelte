@@ -108,6 +108,9 @@
         {message.messageType === 'meeting_transcript' ? 'Open conversation' : 'Open meeting'}
       </a>
     {/if}
+    {#each message.linkedMessageIds ?? [] as linkedID (linkedID)}
+      <a class="related-message" href={`/messages/${linkedID}`}>Linked message {linkedID}</a>
+    {/each}
     {#if menuError}<p class="sanitize-notice" role="alert">{menuError}</p>{/if}
     {#if client && (!message.messageType || message.messageType === 'email')}
       <div class="card-actions"><RelatedCopies {client} messageID={message.id} {loadedIDs} /></div>
@@ -286,7 +289,8 @@
 
   .related-message {
     display: inline-block;
-    margin: var(--space-3) var(--pane-pad-x) 0;
+    margin: var(--space-5) var(--pane-pad-x) var(--space-3);
+    font-size: var(--font-size-xs);
   }
 
   .card-actions {
